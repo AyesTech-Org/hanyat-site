@@ -192,3 +192,9 @@ a,button{-webkit-tap-highlight-color:rgb(201 160 108/.25)}
 }
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+/* ana sayfa: tek set */
+.one{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(36px,5vw,80px);align-items:center}
+.one .ph{aspect-ratio:1/.9}
+.one .ph img{object-position:42% 100%}
+.one p{margin-top:20px}
+@media(max-width:940px){.one{grid-template-columns:minmax(0,1fr)}.one>div{order:-1}}
