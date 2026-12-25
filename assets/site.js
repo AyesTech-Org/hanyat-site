@@ -1,7 +1,10 @@
 (function(){
 var d=document,WA='https://wa.me/905417456557?text=';
 var b=d.querySelector('.burger'),n=d.querySelector('.nav');
-b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Kapat':'Menü'});
+var menu=function(o){n.classList.toggle('open',o);d.documentElement.classList.toggle('lock',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Kapat':'Menü'};
+b.addEventListener('click',function(){menu(!n.classList.contains('open'))});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){menu(false);b.focus()}});
+matchMedia('(min-width:941px)').addEventListener('change',function(e){if(e.matches)menu(false)});
 
 /* Ürün penceresi */
 var g=d.querySelector('dialog');
