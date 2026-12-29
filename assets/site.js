@@ -6,22 +6,22 @@ b.addEventListener('click',function(){menu(!n.classList.contains('open'))});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){menu(false);b.focus()}});
 matchMedia('(min-width:941px)').addEventListener('change',function(e){if(e.matches)menu(false)});
 
-/* Ürün penceresi */
-var g=d.querySelector('dialog');
-if(g&&g.showModal){
- d.querySelectorAll('a.card[data-t]').forEach(function(c){c.addEventListener('click',function(e){
-  e.preventDefault();
-  var i=c.querySelector('img'),m=g.querySelector('img');m.src=c.href;m.alt=i.alt;
-  g.querySelector('h2').textContent=c.dataset.t;
-  g.querySelector('p').textContent=c.dataset.x;
-  var u=g.querySelector('ul');u.textContent='';
-  (c.dataset.f?c.dataset.f.split('|'):[]).forEach(function(f){var l=d.createElement('li');l.textContent=f;u.appendChild(l)});
-  u.hidden=!c.dataset.f;
-  g.querySelector('.btn').href=WA+encodeURIComponent('Merhaba, '+c.dataset.t+' hakkında bilgi almak istiyorum.');
-  g.showModal();
- })});
- g.querySelector('.x').addEventListener('click',function(){g.close()});
- g.addEventListener('click',function(e){if(e.target===g)g.close()});
+/* E-katalog: kaydırılan sayfalar */
+var v=d.querySelector('.viewer');
+if(v){
+ var st=v.querySelector('.stage'),fg=st.children,sl=v.querySelector('select'),bt=v.querySelectorAll('[data-go]'),pg=1;
+ var calmV=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var mark=function(p){pg=p;sl.value=p;bt[0].disabled=p<2;bt[1].disabled=p>=fg.length;[p,p+1].forEach(function(k){if(fg[k-1])fg[k-1].firstChild.loading='eager'});history.replaceState(null,'',p>1?'#sayfa-'+p:location.pathname)};
+ var go=function(p,jump){p=Math.max(1,Math.min(fg.length,p));mark(p);st.scrollTo({left:(p-1)*st.clientWidth,behavior:jump||calmV?'instant':'smooth'})};
+ bt.forEach(function(x){x.addEventListener('click',function(){go(pg+ +x.dataset.go)})});
+ sl.addEventListener('change',function(){go(+sl.value,true)});
+ d.addEventListener('keydown',function(e){if(e.target===sl||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();go(pg+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(pg-1)}});
+ var tm;st.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){var p=Math.round(st.scrollLeft/st.clientWidth)+1;if(p!==pg)mark(p)},120)});
+ addEventListener('resize',function(){go(pg,true)});
+ var fs=v.querySelector('.fs');if(v.requestFullscreen)fs.addEventListener('click',function(){d.fullscreenElement?d.exitFullscreen():v.requestFullscreen()});else fs.hidden=true;
+ d.addEventListener('fullscreenchange',function(){fs.textContent=d.fullscreenElement?'Tam ekrandan çık':'Tam ekran';setTimeout(function(){go(pg,true)},80)});
+ var fromHash=function(){var hs=location.hash.match(/^#sayfa-(\d+)$/);go(hs?+hs[1]:1,true)};
+ addEventListener('hashchange',fromHash);fromHash();
 }
 
 /* Paket yay: her yay yalnızca üzerindeki yükle çöker */
