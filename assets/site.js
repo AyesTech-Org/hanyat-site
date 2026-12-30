@@ -22,6 +22,7 @@ if(v){
  d.addEventListener('fullscreenchange',function(){fs.textContent=d.fullscreenElement?'Tam ekrandan çık':'Tam ekran';setTimeout(function(){go(pg,true)},80)});
  var fromHash=function(){var hs=location.hash.match(/^#sayfa-(\d+)$/);go(hs?+hs[1]:1,true)};
  addEventListener('hashchange',fromHash);fromHash();
+ addEventListener('load',function(){for(var i=0;i<fg.length;i++)fg[i].firstChild.loading='eager'});
 }
 
 /* Paket yay: her yay yalnızca üzerindeki yükle çöker */
